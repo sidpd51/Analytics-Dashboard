@@ -1,10 +1,15 @@
+import { Route, Routes } from "react-router"
+import Dashboard from "./pages/Dashboard"
+import Home from "./pages/Home"
 
 function App() {
 
   return (
-    <h1 className="text-3xl font-bold underline">
-      Hello world!
-    </h1>
+    <Routes>
+      <Route path="dashboard" element={<Dashboard />}>
+        <Route index element={<Home />} />
+      </Route>
+    </Routes>
   )
 }
 
