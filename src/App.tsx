@@ -1,11 +1,12 @@
 import { Route, Routes } from "react-router"
-import Home from "./pages/Home"
+import JobStatus from "./pages/JobStatus"
 
 function App() {
 
   return (
-    <Routes>
-      <Route index element={<Home />} />
+    <Routes >
+      <Route index element={<JobStatus />} />
+      <Route path="*" element={<div>Page Not Found!</div>} />
     </Routes>
   )
 }
