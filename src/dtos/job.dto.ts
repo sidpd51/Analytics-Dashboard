@@ -1,4 +1,5 @@
 export type JobImportEntry = {
+    id: string,
     filename: string;
     import_datetime: string; // ISO 8601 format, e.g., "2025-08-01T10:15:30Z"
     total_imported: number;
