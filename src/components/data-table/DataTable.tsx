@@ -40,7 +40,7 @@ export function DataTable<TData, TValue>({
   });
 
   return (
-    <div className="mx-3 mt-3">
+    <div>
       <div className="flex items-center py-4">
         <DataTableFilter table={table} />
         <DataTableViewOptions table={table} />

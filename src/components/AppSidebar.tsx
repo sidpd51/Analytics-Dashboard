@@ -1,0 +1,55 @@
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarGroup,
+    SidebarGroupContent,
+    SidebarGroupLabel,
+    SidebarHeader,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+} from "@/components/ui/sidebar"
+import { LayoutDashboardIcon, Logs } from "lucide-react"
+
+// Menu items.
+const items = [
+    {
+        title: "Dashboard",
+        url: "/",
+        icon: LayoutDashboardIcon,
+    },
+    {
+        title: "Logs",
+        url: "logs",
+        icon: Logs,
+    },
+]
+
+export function AppSidebar() {
+    return (
+        <Sidebar variant="sidebar" collapsible="icon">
+            <SidebarHeader />
+            <SidebarContent>
+                <SidebarGroup />
+                <SidebarGroupLabel>Application</SidebarGroupLabel>
+                <SidebarGroupContent>
+                    <SidebarMenu>
+                        {items.map((item) => (
+                            <SidebarMenuItem key={item.title}>
+                                <SidebarMenuButton asChild>
+                                    <a href={item.url}>
+                                        <item.icon size={18} />
+                                        <span>{item.title}</span>
+                                    </a>
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
+                        ))}
+                    </SidebarMenu>
+                </SidebarGroupContent>
+                <SidebarGroup />
+            </SidebarContent>
+            <SidebarFooter />
+        </Sidebar>
+    )
+}
