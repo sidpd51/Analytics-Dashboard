@@ -1,23 +1,38 @@
+
+import { DataTableColumnHeader } from "@/components/data-table/data-table-column-header";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import type { JobImportEntry } from "@/dtos/job.dto";
 import { type ColumnDef } from "@tanstack/react-table";
-import { ArrowUpDown, Ban, CircleFadingArrowUp, Clock, MoreHorizontal, Sigma } from "lucide-react";
+import { MoreHorizontal } from "lucide-react";
 
 const columns: ColumnDef<JobImportEntry>[] = [
     {
+        id: "select",
+        header: ({ table }) => (
+            <Checkbox
+                checked={
+                    table.getIsAllPageRowsSelected() ||
+                    (table.getIsSomePageRowsSelected() && "indeterminate")
+                }
+                onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+                aria-label="Select all"
+            />
+        ),
+        cell: ({ row }) => (
+            <Checkbox
+                checked={row.getIsSelected()}
+                onCheckedChange={(value) => row.toggleSelected(!!value)}
+                aria-label="Select row"
+            />
+        ),
+        enableSorting: false,
+        enableHiding: false,
+    },
+    {
         accessorKey: "filename",
-        header: ({ column }) => {
-            return (
-                <Button
-                    variant="ghost"
-                    onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-                >
-                    File Name
-                    <ArrowUpDown className="ml-2 h-4 w-4" />
-                </Button>
-            )
-        },
+        header: ({ column }) => (<DataTableColumnHeader column={column} title={"File Name"} />),
         cell: ({ row }) => {
             const result = String(row.getValue("filename"));
             return <div className="font-medium">{result}</div>
@@ -25,9 +40,9 @@ const columns: ColumnDef<JobImportEntry>[] = [
     },
     {
         accessorKey: "import_datetime",
-        header: () => <div className="flex items-center text-right"><span>Import DateTime</span><Clock size={16} className="ms-2" /></div>,
+        header: ({ column }) => <DataTableColumnHeader column={column} title={"Import DateTime"} />,
         cell: ({ row }) => {
-            const formattedDate = new Date(String(row.getValue("import_datetime"))).toLocaleString("en-US", {
+            const formattedDate = new Date(row.getValue("import_datetime")).toLocaleString("en-US", {
                 year: "numeric",
                 month: "long",
                 day: "numeric",
@@ -35,24 +50,24 @@ const columns: ColumnDef<JobImportEntry>[] = [
                 minute: "2-digit",
                 hour12: true,
             });
-            return <div className="font-medium">{formattedDate}</div>
+            return <div className="font-medium">{formattedDate}</div>;
         }
     },
     {
         accessorKey: "total_imported",
-        header: () => <div className="flex items-center text-right"><span>Total Imported</span><Sigma size={16} className="ms-2" /></div>,
+        header: ({ column }) => (<DataTableColumnHeader column={column} title={"Total Imported"} />),
     },
     {
         accessorKey: "new_jobs",
-        header: () => <div className="flex items-center text-right"><span>New Jobs</span><CircleFadingArrowUp size={16} className="ms-2 text-green-500" /></div>,
+        header: ({ column }) => (<DataTableColumnHeader column={column} title={"New Jobs"} />),
     },
     {
         accessorKey: "updated_jobs",
-        header: () => <div className="flex items-center text-right"><span>Updated Jobs</span><CircleFadingArrowUp size={16} className="ms-2 text-yellow-500" /></div>,
+        header: ({ column }) => (<DataTableColumnHeader column={column} title={"Updated Jobs"} />),
     },
     {
         accessorKey: "failed_jobs",
-        header: () => <div className="flex items-center text-right"><span>Failed Jobs</span><Ban size={16} className="ms-2 text-red-500" /></div>,
+        header: ({ column }) => (<DataTableColumnHeader column={column} title={"Failed Jobs"} />)
     },
     {
         id: "actions",
