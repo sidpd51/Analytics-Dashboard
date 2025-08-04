@@ -1,10 +1,8 @@
 
 const Home = () => {
   return (
-    <div>
-      Home
-    </div>
-  )
+    <h1>home Page</h1>
+  );
 }
 
 export default Home

@@ -18,6 +18,7 @@ const columns: ColumnDef<JobImportEntry>[] = [
                 }
                 onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
                 aria-label="Select all"
+                className="me-2"
             />
         ),
         cell: ({ row }) => (
