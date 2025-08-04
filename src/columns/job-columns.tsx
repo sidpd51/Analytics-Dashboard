@@ -2,12 +2,22 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import type { JobImportEntry } from "@/dtos/job.dto";
 import { type ColumnDef } from "@tanstack/react-table";
-import { Ban, CircleFadingArrowUp, Clock, File, MoreHorizontal, Sigma } from "lucide-react";
+import { ArrowUpDown, Ban, CircleFadingArrowUp, Clock, MoreHorizontal, Sigma } from "lucide-react";
 
 const columns: ColumnDef<JobImportEntry>[] = [
     {
         accessorKey: "filename",
-        header: () => <div className="flex items-center text-right"><span>File Name</span><File size={16} className="ms-2" /></div>,
+        header: ({ column }) => {
+            return (
+                <Button
+                    variant="ghost"
+                    onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+                >
+                    File Name
+                    <ArrowUpDown className="ml-2 h-4 w-4" />
+                </Button>
+            )
+        },
         cell: ({ row }) => {
             const result = String(row.getValue("filename"));
             return <div className="font-medium">{result}</div>
