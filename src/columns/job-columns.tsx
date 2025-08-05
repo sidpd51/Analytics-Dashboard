@@ -3,11 +3,11 @@ import { DataTableColumnHeader } from "@/components/data-table/data-table-column
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import type { JobImportEntry } from "@/dtos/job.dto";
+import type { LogImportEntry } from "@/dtos/log.dto";
 import { type ColumnDef } from "@tanstack/react-table";
 import { MoreHorizontal } from "lucide-react";
 
-const columns: ColumnDef<JobImportEntry>[] = [
+const columns: ColumnDef<LogImportEntry>[] = [
     {
         id: "select",
         header: ({ table }) => (

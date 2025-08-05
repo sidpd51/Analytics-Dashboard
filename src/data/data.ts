@@ -1,6 +1,6 @@
-import type { JobImportEntry } from "@/dtos/job.dto";
+import type { LogImportEntry } from "@/dtos/log.dto";
 
-const data: JobImportEntry[] = [
+const data: LogImportEntry[] = [
     {
         id: "1d4e7a12-b9f4-4a91-9ad8-0d1e3b8f70f1",
         filename: "jobs_import_2025-08-01.csv",

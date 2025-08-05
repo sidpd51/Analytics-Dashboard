@@ -1,4 +1,4 @@
-export type JobImportEntry = {
+export type LogImportEntry = {
     id: string,
     filename: string;
     import_datetime: string; // ISO 8601 format, e.g., "2025-08-01T10:15:30Z"
@@ -8,4 +8,4 @@ export type JobImportEntry = {
     failed_jobs: number;
 };
 
-export type JobImportLog = JobImportEntry[];
+export type JobImportLog = LogImportEntry[];
