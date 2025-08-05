@@ -6,7 +6,7 @@ import data from "@/data/data"
 export default function Logs() {
     return (
         <div>
-            <DataTable columns={columns} data={data} />
+            <DataTable columns={columns} data={data} filterColumn={"filename"} />
         </div>
     )
 }
