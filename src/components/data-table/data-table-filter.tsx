@@ -1,13 +1,13 @@
 import type { Table } from '@tanstack/react-table'
 import { Input } from '../ui/input'
 
-export function DataTableFilter<TData>({ table }: { table: Table<TData> }) {
+export function DataTableFilter<TData>({ table, filterColumn }: { table: Table<TData>, filterColumn: string }) {
     return (
         <Input
-            placeholder="Filter File Name..."
-            value={(table.getColumn("filename")?.getFilterValue() as string) ?? ""}
+            placeholder="Filter..."
+            value={(table.getColumn(filterColumn)?.getFilterValue() as string) ?? ""}
             onChange={(event) =>
-                table.getColumn("filename")?.setFilterValue(event.target.value)
+                table.getColumn(filterColumn)?.setFilterValue(event.target.value)
             }
             className="max-w-sm"
         />

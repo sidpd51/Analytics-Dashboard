@@ -8,12 +8,14 @@ import { DataTableViewOptions } from "./data-table-view-options";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[]
-  data: TData[]
+  data: TData[],
+  filterColumn: string
 }
 
 export function DataTable<TData, TValue>({
   columns,
   data,
+  filterColumn
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -42,7 +44,7 @@ export function DataTable<TData, TValue>({
   return (
     <div>
       <div className="flex items-center py-4">
-        <DataTableFilter table={table} />
+        <DataTableFilter table={table} filterColumn={filterColumn} />
         <DataTableViewOptions table={table} />
       </div>
       <div className="overflow-hidden rounded-md border">

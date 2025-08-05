@@ -9,7 +9,7 @@ import {
     SidebarMenuButton,
     SidebarMenuItem
 } from "@/components/ui/sidebar"
-import { LayoutDashboardIcon, Logs } from "lucide-react"
+import { LayoutDashboardIcon, ListTodo, Logs } from "lucide-react"
 
 // Menu items.
 const items = [
@@ -22,6 +22,11 @@ const items = [
         title: "Logs",
         url: "logs",
         icon: Logs,
+    },
+    {
+        title: "Todos",
+        url: "todos",
+        icon: ListTodo,
     },
 ]
 
